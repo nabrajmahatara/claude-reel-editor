@@ -1,0 +1,42 @@
+{
+  "_comment": "Choices offered in the setup interview. The user's picks are saved to prefs.json and copied into each video's config.json.",
+  "fontSets": {
+    "poster": {"label": "Yatra One + Anton (brushy poster, big & bold)", "smallLatin": "fonts/Montserrat.ttf", "smallDevanagari": "fonts/Hind-Bold.ttf", "bigLatin": "fonts/Anton.ttf", "bigDevanagari": "fonts/YatraOne.ttf"},
+    "clean": {"label": "Mukta + Montserrat (clean, very readable)", "smallLatin": "fonts/Montserrat.ttf", "smallDevanagari": "fonts/Hind-Bold.ttf", "bigLatin": "fonts/Montserrat.ttf", "bigDevanagari": "fonts/Mukta-ExtraBold.ttf"},
+    "rounded": {"label": "Baloo 2 (rounded, friendly)", "smallLatin": "fonts/Baloo2.ttf", "smallDevanagari": "fonts/Baloo2.ttf", "bigLatin": "fonts/Baloo2.ttf", "bigDevanagari": "fonts/Baloo2.ttf"},
+    "condensed": {"label": "Teko (tall, condensed, sporty)", "smallLatin": "fonts/Teko.ttf", "smallDevanagari": "fonts/Teko.ttf", "bigLatin": "fonts/Teko.ttf", "bigDevanagari": "fonts/Teko.ttf"},
+    "modern": {"label": "Poppins (modern geometric)", "smallLatin": "fonts/Poppins-SemiBold.ttf", "smallDevanagari": "fonts/Poppins-SemiBold.ttf", "bigLatin": "fonts/Poppins-ExtraBold.ttf", "bigDevanagari": "fonts/Poppins-ExtraBold.ttf"}
+  },
+  "palettes": {
+    "pop": {"label": "Pop (yellow, blue, pink, green, orange)", "colors": ["#FFD23F", "#2E9BFF", "#FF6B9E", "#3DFF8A", "#FF8A1F"]},
+    "warm": {"label": "Warm food (yellow, orange, red, cream)", "colors": ["#FFD23F", "#FF8A1F", "#FF4D4D", "#FFE8B0"]},
+    "neon": {"label": "Neon (cyan, magenta, lime)", "colors": ["#00E5FF", "#FF3DCB", "#B6FF3D"]},
+    "mono": {"label": "Clean (all keywords yellow)", "colors": ["#FFD23F"]},
+    "white": {"label": "Minimal (all keywords white)", "colors": ["#FFFFFF"]}
+  },
+  "captionSounds": {
+    "typing": {"label": "Typing: keyboard taps on small words, typewriter strike on keywords"},
+    "pops": {"label": "Pops: soft click on small words, pop on keywords"},
+    "bubbles": {"label": "Bubbles: bubble clicks and bubble pops"},
+    "clicks": {"label": "UI clicks: interface ticks, tech click on keywords"},
+    "keywords": {"label": "Keywords only: a pop on big words, silent small words"},
+    "none": {"label": "No caption sounds"}
+  },
+  "sfxAmount": {
+    "full": "whooshes on transitions, title impact, camera shutters on B-roll, card pops, stars",
+    "light": "only transition whooshes and the title impact",
+    "none": "no extra sound effects"
+  },
+  "grades": {
+    "none": {"label": "No grade, original colors (default)", "filter": ""},
+    "warm": {"label": "Warm cinematic", "filter": "eq=contrast=1.08:brightness=0.01:saturation=1.12:gamma=0.97,colorbalance=rs=-0.04:bs=0.06:rm=0.05:gm=0.01:bm=-0.04:rh=0.06:gh=0.03:bh=-0.05,curves=all='0/0.025 0.25/0.22 0.5/0.5 0.78/0.8 1/0.96',vignette=angle=PI/5"},
+    "neutral": {"label": "Clean neutral (a little brighter and punchier)", "filter": "eq=contrast=1.05:brightness=0.02:saturation=1.05"}
+  },
+  "music": {
+    "sweet_september": "chill hip-hop (default)",
+    "hip_hop_02": "upbeat hip-hop",
+    "like_a_loop_machine": "groovy loop",
+    "pop_track_03": "playful electronic pop",
+    "none": "no background music"
+  }
+}

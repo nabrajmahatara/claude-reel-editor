@@ -1,0 +1,23 @@
+# your footage and outputs never go to git
+raw/
+done/
+work/
+references/
+*.mov
+*.mp4
+*.wav
+*.mp3
+# downloaded assets (licences allow use, not redistribution of the sound files)
+assets_src/
+remotion/public/
+remotion/src/data.json
+remotion/src/config.json
+remotion/src/sfx_peaks.json
+remotion/out/
+prefs.json
+# tooling
+node_modules/
+.venv/
+__pycache__/
+*.log
+*.mbtree

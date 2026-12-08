@@ -1,0 +1,9 @@
+{
+  "_comment": "Hand-corrected captions with RAW clip times. [end, [[text, start, flags]]]. flags: k = big keyword (one per block), h = hero word behind the head. Example lines only.",
+  "blocks": [
+    [1.6, [["नमस्ते", 0.0, "kh"], ["साथीहरू", 0.6, ""]]],
+    [3.9, [["आज", 1.6, ""], ["हामी", 1.9, ""], ["नयाँ", 2.2, ""], ["मोमो", 2.5, "k"], ["पसल", 3.0, ""], ["try", 3.3, ""], ["गर्दैछौं", 3.5, ""]]],
+    [5.2, [["कस्तो", 3.9, ""], ["होला", 4.1, ""], ["स्वाद?", 4.5, "k"]]],
+    [18.0, [["hello", 16.5, ""], ["everyone,", 17.0, ""], ["let's", 17.3, ""], ["eat", 17.5, "k"]]]
+  ]
+}

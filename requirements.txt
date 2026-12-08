@@ -1,0 +1,7 @@
+faster-whisper>=1.2
+rembg[cpu]>=2.0.89
+av>=12
+numpy
+pillow
+# optional, only if your clip has music under the voice:
+# rea-video @ git+https://github.com/JuneYaooo/rea-video

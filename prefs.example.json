@@ -1,0 +1,13 @@
+{
+  "_comment": "Saved answers from the setup interview. Copy to prefs.json. Keys refer to presets.json.",
+  "captionScript": "mixed",
+  "fontSet": "poster",
+  "palette": "pop",
+  "captionPack": "typing",
+  "sfx": "full",
+  "grade": "none",
+  "music": "sweet_september",
+  "captionPosition": "chest",
+  "keepOriginalQuality": true,
+  "oneDraftAtATime": true
+}

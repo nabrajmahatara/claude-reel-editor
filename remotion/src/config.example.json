@@ -1,0 +1,40 @@
+{
+  "_comment": "Copy to config.json and edit. All times are seconds on the CUT timeline (after pause cuts).",
+  "fps": 60,
+  "video": "cut.mov",
+  "bgm": "music/bgm.mp3",
+  "palette": ["#FFD23F", "#2E9BFF", "#FF6B9E", "#3DFF8A", "#FF8A1F"],
+  "fonts": {
+    "smallLatin": "fonts/Montserrat.ttf",
+    "smallDevanagari": "fonts/Hind-Bold.ttf",
+    "bigLatin": "fonts/Anton.ttf",
+    "bigDevanagari": "fonts/YatraOne.ttf"
+  },
+  "_shots": "One entry per framing. capTop = caption top in % of height (keep it off the mouth); originY = zoom anchor %; heroY = px centre of the behind-the-head word (just above the hairline); broll = no captions, Ken Burns.",
+  "shots": [
+    {"a": 0, "b": 5.0, "capTop": 57, "originY": 35, "heroY": 560},
+    {"a": 5.0, "b": 12.0, "capTop": 57, "originY": 50, "heroY": 0, "broll": true},
+    {"a": 12.0, "b": 999, "capTop": 60, "originY": 30, "heroY": 400}
+  ],
+  "_cuts": "Pause cuts inside one shot and shot changes. The zoom flips at each so jump cuts are hidden.",
+  "cuts": [5.0, 12.0, 18.4],
+  "punchIn": 1.12,
+  "cards": [["dish.jpg", 3.1, 3.9]],
+  "title": {"a": 5.1, "b": 6.8, "line1": "STREET", "line2": "मोमो", "color": "#FFD23F"},
+  "pin": {"a": 12.1, "b": 15.0, "text": "STREET FOOD · YOUR CITY", "top": 84},
+  "stars": {"a": 20.0, "b": 21.6},
+  "flashes": [["white", 5.0], ["leak", 12.0]],
+  "shutters": [7.2, 9.0],
+  "extraSfx": [["ding_positive", 22.0, -20]],
+  "sound": {
+    "captionPack": "typing",
+    "sfx": "full",
+    "bgmDb": -18,
+    "duckDb": -5,
+    "bgmOff": [[5.0, 12.0]],
+    "keyDb": -22,
+    "keywordDb": -17,
+    "heroDb": -14,
+    "singleKeyAfter": 999
+  }
+}

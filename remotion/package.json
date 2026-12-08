@@ -1,0 +1,16 @@
+{
+  "name": "reel-editor-remotion",
+  "private": true,
+  "description": "Remotion template used by the claude-reel-editor skill",
+  "scripts": {
+    "still": "remotion still src/index.jsx Draft out/still.png --frame=30 --timeout=120000",
+    "render": "remotion render src/index.jsx Draft out/render.mp4 --codec=h264 --crf=12 --x264-preset=slow --image-format=png --pixel-format=yuv420p --audio-bitrate=320k --concurrency=3 --timeout=120000"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.549"
+  }
+}
