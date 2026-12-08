@@ -26,6 +26,7 @@ raw clip ──► transcribe (Whisper large-v3) ──► caption check with yo
 | Python 3.10–3.12 | `winget install Python.Python.3.12` | `brew install python@3.12` |
 | Node.js 18+ | `winget install OpenJS.NodeJS.LTS` | `brew install node` |
 | Git | `winget install Git.Git` | `brew install git` |
+| yt-dlp (optional: only to download reference reels for `analysis/`) | `winget install yt-dlp.yt-dlp` | `brew install yt-dlp` |
 
 Open a new terminal afterwards so the tools are on PATH.
 

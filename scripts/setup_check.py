@@ -28,6 +28,7 @@ check("ffprobe", shutil.which("ffprobe"), "comes with ffmpeg")
 check("ffmpeg filters (loudnorm, silencedetect, ebur128)",
       all(f in run(["ffmpeg", "-hide_banner", "-filters"]) for f in ["loudnorm", "silencedetect", "ebur128"]),
       "install a full ffmpeg build")
+print(("[OK] " if shutil.which("yt-dlp") else "[optional] ") + "yt-dlp (only for analysis/ reference reels: winget install yt-dlp.yt-dlp | brew install yt-dlp)")
 check("node (18+)", shutil.which("node"), "https://nodejs.org (LTS)")
 check("remotion installed", (ROOT / "remotion" / "node_modules" / "remotion").exists(), "cd remotion && npm install")
 check(f"python {sys.version.split()[0]} (3.10+)", sys.version_info >= (3, 10), "https://python.org")
