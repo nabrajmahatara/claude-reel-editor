@@ -2,7 +2,7 @@
   "_comment": "Copy to config.json and edit. All times are seconds on the CUT timeline (after pause cuts).",
   "fps": 60,
   "video": "cut.mov",
-  "bgm": "music/bgm.mp3",
+  "bgm": "music/sweet_september.mp3",
   "palette": ["#FFD23F", "#2E9BFF", "#FF6B9E", "#3DFF8A", "#FF8A1F"],
   "fonts": {
     "smallLatin": "fonts/Montserrat.ttf",

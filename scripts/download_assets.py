@@ -5,7 +5,7 @@ Fonts: Google Fonts (SIL Open Font License). Sounds and music: Mixkit (Mixkit Fr
 free to use in videos, no attribution; do not redistribute the files themselves, so they are
 downloaded here rather than committed to git).
 
-Usage:  python scripts/download_assets.py [--public remotion/public] [--bgm sweet_september]
+Usage:  python scripts/download_assets.py [--public remotion/public]
 """
 import argparse, json, re, subprocess, urllib.request
 from pathlib import Path
@@ -69,7 +69,6 @@ def peak(f):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--public", default=str(ROOT / "remotion" / "public"))
-    ap.add_argument("--bgm", default="sweet_september", choices=list(BGM))
     a = ap.parse_args()
     pub = Path(a.public); raw = ROOT / "assets_src"
     print("fonts"); [get(GF + p, pub / "fonts" / n) for n, p in FONTS.items()]
@@ -81,7 +80,9 @@ def main():
     src = raw / "typing_laptop.mp3"; get(MIX.format(TYPING), src)
     for k, s in enumerate(KEY_SLICES, 1):
         ff("-ss", str(s), "-t", "0.07", "-i", str(src), "-af", "afade=t=out:st=0.05:d=0.02,aresample=48000", str(pub / "sfx" / f"key{k}.wav"))
-    print("music"); get(f"https://assets.mixkit.co/music/{BGM[a.bgm]}/{BGM[a.bgm]}.mp3", pub / "music" / "bgm.mp3")
+    print("music")  # every track, so the user can pick by listening (sound_preview.py --music)
+    for name, i in BGM.items():
+        get(f"https://assets.mixkit.co/music/{i}/{i}.mp3", pub / "music" / f"{name}.mp3")
     peaks = {p.stem: peak(p) for p in sorted((pub / "sfx").glob("*.wav"))}
     (ROOT / "remotion" / "src" / "sfx_peaks.json").write_text(json.dumps(peaks, indent=1))
     print("peaks written to remotion/src/sfx_peaks.json:", peaks)

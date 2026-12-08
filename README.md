@@ -71,7 +71,7 @@ cd ..
 python scripts/download_assets.py
 ```
 
-This puts the Google Fonts (OFL) and the Mixkit sounds into `remotion/public/`. They are free to use in your videos but are **not** stored in the repository (see [THIRD_PARTY.md](THIRD_PARTY.md)). Add `--bgm <track>` to pick the default music track.
+This puts the Google Fonts (OFL) and the Mixkit sounds into `remotion/public/`. They are free to use in your videos but are **not** stored in the repository (see [THIRD_PARTY.md](THIRD_PARTY.md)).
 
 ## 6. Check everything
 
@@ -141,7 +141,7 @@ On the first run Claude will:
    - motion graphics: full (text behind the head, title, location pin, stars, photo cards, flash transitions), light, or captions only
    - extra SFX: full, light or none
    - color grade: none (the default), warm or neutral
-   - music: four free tracks or none
+   - background music: four free tracks or none. You get short clips of your own voice with each track.
    - caption position
 
    Your answers go into `prefs.json`. Next time Claude reuses them; say "change my style" to redo them.

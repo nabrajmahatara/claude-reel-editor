@@ -3,6 +3,7 @@ Mixes the first N seconds of the cut clip's audio with each pack's sounds at the
 times from data.json, and writes one short mp3 per pack.
 
 Usage:  python scripts/sound_preview.py --seconds 8 --out work/sound_options
+        python scripts/sound_preview.py --music --seconds 12 --out work/music_options   (voice + each music track)
 """
 import argparse, json, subprocess
 from pathlib import Path
@@ -13,6 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--seconds", type=float, default=8)
 ap.add_argument("--start", type=float, default=0)
 ap.add_argument("--out", required=True)
+ap.add_argument("--music", action="store_true", help="preview the background music tracks instead of caption sounds")
 a = ap.parse_args()
 D = json.load(open(ROOT / "remotion" / "src" / "data.json", encoding="utf-8"))
 C = json.load(open(ROOT / "remotion" / "src" / "config.json", encoding="utf-8"))
@@ -26,6 +28,19 @@ PACKS = {  # same as the template
 }
 lv = C.get("sound", {})
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+if a.music:  # the user's voice with each track at the edit's level (music ducked under speech)
+    P = json.load(open(ROOT / "presets.json", encoding="utf-8"))["music"]
+    gain = lv.get("bgmDb", -18) + lv.get("duckDb", -5)
+    for i, (name, label) in enumerate(P.items(), 1):
+        if name == "none": continue
+        trk = PUB / "music" / f"{name}.mp3"
+        f = out / f"{i}_{name}.mp3"
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", str(a.start), "-t", str(a.seconds), "-i", str(PUB / C.get("video", "cut.mov")),
+                        "-ss", "15", "-i", str(trk), "-filter_complex",
+                        f"[1:a]volume={gain}dB,afade=t=in:d=0.5[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[m]",
+                        "-map", "[m]", "-b:a", "192k", str(f)], check=True)
+        print("wrote", f, "-", label)
+    print("Send these to the user and ask which music number they like (or 'none')."); raise SystemExit
 words = [(w, b) for b in D["blocks"] for w in b["words"] if a.start <= w["s"] < a.start + a.seconds]
 for i, (pack, (sm, kw, hero)) in enumerate(PACKS.items(), 1):
     hits, si, ki = [], 0, 0

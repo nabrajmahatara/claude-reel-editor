@@ -44,5 +44,6 @@ print(("[OK] " if shutil.which("rea-video") else "[optional] ") + "rea-video (vo
 pub = ROOT / "remotion" / "public"
 check("fonts downloaded", (pub / "fonts" / "YatraOne.ttf").exists(), "python scripts/download_assets.py")
 check("sfx downloaded", (pub / "sfx" / "type_hard.wav").exists(), "python scripts/download_assets.py")
+check("music downloaded", all((pub / "music" / f"{m}.mp3").exists() for m in ["sweet_september", "hip_hop_02", "like_a_loop_machine", "pop_track_03"]), "python scripts/download_assets.py")
 print("\nAll good." if ok else "\nFix the MISSING items above, then run this again.")
 sys.exit(0 if ok else 1)
