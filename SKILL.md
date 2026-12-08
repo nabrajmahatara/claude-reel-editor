@@ -21,6 +21,8 @@ You edit a raw clip into a reel with the template in `remotion/` and the scripts
 1. `python scripts/setup_check.py`. Install anything MISSING using the hints it prints. README.md has the full setup. The required tools are: FFmpeg with libass (on macOS `ffmpeg-full`, which is keg-only, so use its full path or put `/opt/homebrew/opt/ffmpeg-full/bin` on PATH), faster-whisper for word-level subtitles, yt-dlp for reference reels, Remotion, and HyperFrames (npm package `hyperframes`, installed with Remotion by `npm install` in `remotion/`).
 2. `python scripts/download_assets.py` downloads every font, sound and music option (free licences, see THIRD_PARTY.md) and measures the sound peaks.
 
+Then, in the user's video project folder (the folder they opened, not this skill folder), run `python <skill>/scripts/init_project.py`. It creates `raw/` (their clips), `done/` (drafts and notes), `references/` (reference reels) and `work/` (scratch), and never deletes or overwrites anything. Tell the user to put their clip in `raw/`. Every path below is relative to that project folder.
+
 ## Step 1: setup interview (first video, or whenever the user wants to change style)
 Ask one thing at a time, show the preview, and wait for the user's number. Recommend a default each time. Save the answers to `prefs.json` (copy `prefs.example.json`).
 1. **Caption language mix:** for Nepali speakers, mix scripts in ONE line (Nepali words in Devanagari, English or romanized words in Latin, e.g. "आज म खुसी chu"), not two stacked lines. Ask whether they want this or all-Devanagari or all-romanized.

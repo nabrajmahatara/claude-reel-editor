@@ -110,9 +110,25 @@ The ChatGPT and Gemini **websites** can't run it: they can't use FFmpeg, Python 
 
 ## Using it
 
-Put your clip in a project folder, e.g. `raw/my-video/clip.mov`, open Claude Code there and say:
+Make a folder for your videos (e.g. `Videos/reels`), open Claude Code there, and set it up once:
 
-> Edit raw/my-video/clip.mov into a reel with the claude-reel-editor skill.
+```powershell
+python "$HOME\.claude\skills\claude-reel-editor\scripts\init_project.py"
+```
+
+This creates the project folders (Claude also does it by itself the first time you use the skill):
+
+```
+reels/
+├── raw/          your raw clips go here
+├── done/         finished drafts: done/<clip>/draft-v1.mp4, draft-v2.mp4 ... + edit notes
+├── references/   reference reels (yt-dlp) for style analysis
+└── work/         scratch: transcripts, caption scripts, previews
+```
+
+Put your clip in `raw/`, e.g. `raw/clip.mov`, and say:
+
+> Edit raw/clip.mov into a reel with the claude-reel-editor skill.
 
 On the first run Claude will:
 
