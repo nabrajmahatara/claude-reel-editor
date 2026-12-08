@@ -46,7 +46,8 @@ const shotAt = (t) => SHOTS.find((s) => t >= s.a && t < s.b) || SHOTS[0];
 
 // ---------- zoom: flips 1.00 / punch at shot changes, jump cuts and phrase starts >= 2 s apart ----------
 const CUTS = CFG.cuts || [];
-const PUNCH = CFG.punchIn || 1.12;
+const Z = {punchIn: CFG.punchIn ?? 1.12, push: 0.035, heroPulse: 0.07, kenBurns: 0.08, ...(CFG.zoom || {})}; // presets.json zoomStyles
+const PUNCH = Z.punchIn;
 const inBroll = (t) => SHOTS.some((s) => s.broll && t >= s.a && t < s.b);
 const CHANGES = (() => {
   const pts = [...CUTS, ...BLOCKS.map((b) => b.words[0].s)].filter((x) => !inBroll(x)).sort((x, y) => x - y);
@@ -56,13 +57,13 @@ const CHANGES = (() => {
 })();
 const zoomAt = (t) => {
   const s = shotAt(t);
-  if (s.broll) return interpolate(t, [s.a, s.b], [1.0, 1.08]); // Ken Burns on B-roll
+  if (s.broll) return interpolate(t, [s.a, s.b], [1.0, 1.0 + Z.kenBurns]); // Ken Burns on B-roll
   let i = 0;
   while (i + 1 < CHANGES.length && t >= CHANGES[i + 1]) i++;
   const a = CHANGES[i], b = CHANGES[i + 1] ?? DUR;
-  let z = (i % 2 === 0 ? 1.0 : PUNCH) + interpolate(t, [a, b], [0, 0.035]); // slow push inside each take
+  let z = (i % 2 === 0 ? 1.0 : PUNCH) + interpolate(t, [a, b], [0, Z.push]); // slow push inside each take
   for (const bl of BLOCKS) for (const w of bl.words) {
-    if (w.h) z += 0.07 * interpolate(t - w.s, [0, 0.12, 0.45], [0, 1, 0], {...clamp, easing: Easing.out(Easing.quad)});
+    if (w.h) z += Z.heroPulse * interpolate(t - w.s, [0, 0.12, 0.45], [0, 1, 0], {...clamp, easing: Easing.out(Easing.quad)});
   }
   return z;
 };

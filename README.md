@@ -137,6 +137,8 @@ On the first run Claude will:
    - font set: poster, clean, rounded, condensed or modern. You get a grid image of each, rendered on a frame of **your** video.
    - caption colors: pop, warm, neon, mono or white, as a palette grid
    - caption sounds: typing, pops, bubbles, clicks, keywords only, or none. You get short audio clips of your own voice with each pack.
+   - zoom in / zoom out style: strong, normal, subtle or none. You get short video clips of each.
+   - motion graphics: full (text behind the head, title, location pin, stars, photo cards, flash transitions), light, or captions only
    - extra SFX: full, light or none
    - color grade: none (the default), warm or neutral
    - music: four free tracks or none

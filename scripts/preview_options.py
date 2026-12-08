@@ -8,6 +8,7 @@ Needs: remotion/src/data.json + config.json for the clip (a first rough pass is 
 Usage:
   python scripts/preview_options.py fonts   --frames 100,460 --out work/font_options.jpg
   python scripts/preview_options.py palettes --frames 460 --out work/color_options.jpg
+  python scripts/preview_options.py zoom --frames 0-360 --out work/zoom_options      (short mp4 per zoom style)
 """
 import argparse, json, subprocess, sys
 from pathlib import Path
@@ -15,11 +16,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RM = ROOT / "remotion"
 ap = argparse.ArgumentParser()
-ap.add_argument("kind", choices=["fonts", "palettes"])
+ap.add_argument("kind", choices=["fonts", "palettes", "zoom"])
 ap.add_argument("--frames", default="60")
 ap.add_argument("--out", required=True)
 a = ap.parse_args()
 P = json.load(open(ROOT / "presets.json", encoding="utf-8"))
+if a.kind == "zoom":  # short clips, one per zoom style, so the user can SEE the movement
+    tmp = Path(a.out).resolve(); tmp.mkdir(parents=True, exist_ok=True)
+    npx = "npx.cmd" if sys.platform == "win32" else "npx"
+    f0, f1 = (int(x) for x in a.frames.split("-")) if "-" in a.frames else (int(a.frames), int(a.frames) + 360)
+    for i, (key, o) in enumerate(P["zoomStyles"].items(), 1):
+        pf = tmp / f"{key}.props.json"; pf.write_text(json.dumps({"zoom": {k: v for k, v in o.items() if k != "label"}}), encoding="utf-8")
+        mp4 = tmp / f"{i}_{key}.mp4"
+        subprocess.run([npx, "remotion", "render", "src/index.jsx", "Draft", str(mp4), f"--frames={f0}-{f1}", f"--props={pf}",
+                        "--crf=23", "--scale=0.5", "--timeout=120000", "--concurrency=3"], cwd=RM, check=True, capture_output=True)
+        pf.unlink(); print("made", mp4.name, "-", o["label"])
+    print("send these clips to the user and ask for a number")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "clean_remotion_temp.py")]); sys.exit(0)
 opts = P["fontSets"] if a.kind == "fonts" else P["palettes"]
 frames = [int(f) for f in a.frames.split(",")]
 tmp = Path(a.out).resolve().parent / "_opt"; tmp.mkdir(parents=True, exist_ok=True)
