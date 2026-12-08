@@ -86,6 +86,15 @@ ln -s "$(pwd)" ~/.claude/skills/claude-reel-editor
 
 Restart Claude Code. The skill shows up as **claude-reel-editor**.
 
+### Other agents (same folder, same SKILL.md)
+
+The skill follows the open Agent Skills format, so it also works in agents that run commands on your computer:
+
+- **Codex CLI / Codex app (OpenAI):** link the folder into `~/.agents/skills/` (or `.agents/skills/` inside your video project), restart Codex, then type `$claude-reel-editor` or just ask it to edit a reel.
+- **Gemini CLI:** link the folder into `~/.gemini/skills/` (or run `gemini skills link <path>`). Skills may need to be turned on in Gemini CLI settings (experimental). Check with `/skills list`.
+
+The ChatGPT and Gemini **websites** can't run it: they can't use FFmpeg, Python or Remotion on your machine.
+
 ---
 
 ## Using it
