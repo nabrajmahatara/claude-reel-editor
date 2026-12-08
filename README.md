@@ -20,13 +20,23 @@ raw clip ──► transcribe (Whisper large-v3) ──► caption check with yo
 
 ## 1. Install the tools
 
-| Tool | Windows | macOS |
-|---|---|---|
-| FFmpeg (full build) | `winget install Gyan.FFmpeg` | `brew install ffmpeg` |
-| Python 3.10–3.12 | `winget install Python.Python.3.12` | `brew install python@3.12` |
-| Node.js 18+ | `winget install OpenJS.NodeJS.LTS` | `brew install node` |
-| Git | `winget install Git.Git` | `brew install git` |
-| yt-dlp (optional: only to download reference reels for `analysis/`) | `winget install yt-dlp.yt-dlp` | `brew install yt-dlp` |
+| Tool | What it's for | Windows | macOS |
+|---|---|---|---|
+| **FFmpeg with libass** (full build) | cutting, loudness, subtitles, previews | `winget install Gyan.FFmpeg` (the full build includes libass) | `brew install ffmpeg-full`, then put it on PATH (see below) |
+| **Python 3.10–3.12** | scripts, faster-whisper | `winget install Python.Python.3.12` | `brew install python@3.12` |
+| **faster-whisper** | word-level subtitles (installed in step 3) | `pip install -r requirements.txt` | same |
+| **yt-dlp** | downloading reference reels | `winget install yt-dlp.yt-dlp` | `brew install yt-dlp` |
+| **Node.js 18+** | Remotion and HyperFrames | `winget install OpenJS.NodeJS.LTS` | `brew install node` |
+| **Remotion** | the video template (installed in step 4) | `cd remotion; npm install` | same |
+| **HyperFrames** (npm package `hyperframes`) | HTML motion-graphics renderer (installed in step 4) | `cd remotion; npm install` | same |
+| Git | getting the skill | `winget install Git.Git` | `brew install git` |
+
+**macOS note:** Homebrew's plain `ffmpeg` has no libass, so install `ffmpeg-full` instead. It is "keg-only", which means it doesn't go on PATH by itself. Add it once (Apple Silicon path shown; Intel Macs use `/usr/local/opt/ffmpeg-full/bin`):
+
+```bash
+echo 'export PATH="/opt/homebrew/opt/ffmpeg-full/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+which ffmpeg     # should print /opt/homebrew/opt/ffmpeg-full/bin/ffmpeg
+```
 
 Open a new terminal afterwards so the tools are on PATH.
 
@@ -47,7 +57,7 @@ pip install -r requirements.txt
 
 The first transcription downloads the Whisper large-v3 model (~3 GB). The first cutout downloads the rembg model (~170 MB).
 
-## 4. Remotion (the video template)
+## 4. Remotion and HyperFrames
 
 ```powershell
 cd remotion

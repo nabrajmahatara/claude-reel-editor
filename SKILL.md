@@ -18,7 +18,7 @@ You edit a raw clip into a reel with the template in `remotion/` and the scripts
 - Don't copy anyone's footage, logos or text from reference videos; take technique only.
 
 ## Step 0: first-time setup (once per machine)
-1. `python scripts/setup_check.py`. Install anything MISSING using the hints it prints. README.md has the full setup.
+1. `python scripts/setup_check.py`. Install anything MISSING using the hints it prints. README.md has the full setup. The required tools are: FFmpeg with libass (on macOS `ffmpeg-full`, which is keg-only, so use its full path or put `/opt/homebrew/opt/ffmpeg-full/bin` on PATH), faster-whisper for word-level subtitles, yt-dlp for reference reels, Remotion, and HyperFrames (npm package `hyperframes`, installed with Remotion by `npm install` in `remotion/`).
 2. `python scripts/download_assets.py` downloads every font, sound and music option (free licences, see THIRD_PARTY.md) and measures the sound peaks.
 
 ## Step 1: setup interview (first video, or whenever the user wants to change style)
@@ -64,6 +64,9 @@ Send the table and ask: "Do these captions match what you said? Reply with any l
 - Render (about 30 min for 60 s at 60 fps on a laptop): `npm run render` in `remotion/`, run in the background.
 - Finish: `python scripts/finish.py --render remotion/out/render.mp4 --out done/<clip>/draft-v1.mp4 --preview-dir work/<clip>`. Then run `scripts/sheet.py` on the result and look at it.
 - Deliver: the path, a short list of what's in it, and the preview parts. Write `done/<clip>/edit-notes.md` covering what was done, the sources and licences of the music and SFX, and how to rebuild it.
+
+## Extra motion graphics with HyperFrames (optional)
+The Remotion template draws the captions and graphics. For a one-off HTML/CSS graphic the template doesn't have (an animated list, a price tag, a map line), build it as a HyperFrames composition (`cd remotion; npx hyperframes init work/gfx`), render it (`npx hyperframes render --help` lists the formats; use a transparent WebM when you can), put the file in `remotion/public/`, and overlay it at the right time. `npx hyperframes beats <music>` finds music beats if you want cuts or pops on the beat. Run `scripts/clean_remotion_temp.py` afterwards as usual.
 
 ## Changing a draft
 Re-render only what's needed: data.json for caption text or pacing, config.json for levels, graphics or fonts. Save the previous `src/` as `src_vN/` first. For a timing complaint ("too fast"), lengthen the phrases. For sound complaints, change the pack or lower the levels.
